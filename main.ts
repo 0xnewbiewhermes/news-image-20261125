@@ -1,6 +1,6 @@
 import { copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 
-const SOURCE_PATH = 'assets/entry.jpg';
+const SOURCE_PATH = 'assets/entry.png';
 const OUTPUT_PATH = '/output/entry.png';
 const MAX_BYTES = 1048576;
 
