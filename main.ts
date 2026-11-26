@@ -1,7 +1,9 @@
 import { copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 
-const SOURCE_PATH = 'assets/entry.png';
-const OUTPUT_PATH = '/output/entry.png';
+const SOURCE_PATH = join(import.meta.dirname, 'assets', 'entry.png');
+const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const OUTPUT_PATH = join(OUTPUT_DIR, 'entry.png');
 const MAX_BYTES = 1048576;
 
 const stats = statSync(SOURCE_PATH);
@@ -16,5 +18,5 @@ if (!isPng && !isJpeg) {
   throw new Error('Image must be PNG or JPEG');
 }
 
-mkdirSync('/output', { recursive: true });
+mkdirSync(OUTPUT_DIR, { recursive: true });
 copyFileSync(SOURCE_PATH, OUTPUT_PATH);
